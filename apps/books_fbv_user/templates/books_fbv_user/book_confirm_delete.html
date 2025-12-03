@@ -2,11 +2,36 @@
 
 {% block content %}
 
-<h2><a href="{% url 'books_fbv_user:book_list' %}">Books FBV User</a>: Delete?</h2>
+<div class="container mt-5" style="max-width: 600px;">
 
-<form method="post">{% csrf_token %}
-    Are you sure you want to delete "{{ object }}" ?<br/>
-    <input type="submit" value="Delete" />
-</form>
+    <h2 class="fw-bold mb-4 text-danger">
+        <a href="{% url 'books_fbv_user:book_list' %}" class="text-decoration-none text-danger">
+            Books FBV User
+        </a> 
+        • Delete
+    </h2>
+
+    <div class="alert alert-warning">
+        Tem certeza que deseja apagar o item:
+        <strong>"{{ object }}"</strong>?
+    </div>
+
+    <form method="post" class="mt-4">
+        {% csrf_token %}
+
+        <div class="d-flex gap-3">
+
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash"></i> Excluir
+            </button>
+
+            <a href="{% url 'books_fbv_user:book_list' %}" class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </div>
+    </form>
+
+</div>
 
 {% endblock %}

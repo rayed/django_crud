@@ -2,11 +2,39 @@
 
 {% block content %}
 
-<h2><a href="{% url 'books_fbv_user:book_list' %}">Books FBV User</a>: Edit</h2>
+<div class="container mt-5" style="max-width: 700px;">
 
-<form method="post">{% csrf_token %}
-    {{ form.as_p }}
-    <input type="submit" value="Submit" />
-</form>
+    <h2 class="fw-bold mb-4">
+        <a href="{% url 'books_fbv_user:book_list' %}" class="text-decoration-none">
+            Books FBV User
+        </a>
+        • Editar Livro
+    </h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="mt-4 d-flex gap-3">
+
+                    <button type="submit" class="btn btn-primary">
+                        Salvar
+                    </button>
+
+                    <a href="{% url 'books_fbv_user:book_list' %}" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+</div>
 
 {% endblock %}

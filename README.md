@@ -7,6 +7,13 @@ consist of 3 small applications:
 - books\_fbv: Implement CRUD using FBV (Function Based Views).
 - books\_fbv\_user: add user interaction to books\_fbv example.
 
+![Fotos](apps/imgs/admin.png)
+![Fotos](apps/imgs/book.png)
+![Fotos](apps/imgs/form.png)
+![Fotos](apps/imgs/home.png)
+![Fotos](apps/imgs/lidos.png)
+![Fotos](apps/imgs/user.png)
+
 
 ## Install Required Packages
 

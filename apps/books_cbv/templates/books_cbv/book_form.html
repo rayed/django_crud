@@ -2,11 +2,40 @@
 
 {% block content %}
 
-<h2><a href="{% url 'books_cbv:book_list' %}">Books CBV</a>: Edit</h2>
+<div class="container mt-5">
 
-<form method="post">{% csrf_token %}
-    {{ form.as_p }}
-    <input type="submit" value="Submit" />
-</form>
+    <h2 class="fw-bold mb-4">
+        <a href="{% url 'books_cbv:book_list' %}" class="text-decoration-none">
+            Books CBV
+        </a>
+        <span class="text-primary">/ Edit</span>
+    </h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    {{ form.as_p }}
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        Salvar Alterações
+                    </button>
+
+                    <a href="{% url 'books_cbv:book_list' %}" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
 
 {% endblock %}

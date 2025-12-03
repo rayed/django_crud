@@ -2,17 +2,62 @@
 
 {% block content %}
 
-<h2><a href="{% url 'books_fbv_user:book_list' %}">Books FBV User</a></h2>
+<div class="container mt-5">
 
-<ul>
-    {% for book in object_list %}
-    <li>{{ book.name }}  ({{ book.pages }} Pages)
-    <a href="{% url 'books_fbv_user:book_edit' book.id %}">edit</a>
-    <a href="{% url 'books_fbv_user:book_delete' book.id %}">delete</a>
-    </li>
-    {% endfor %}
-</ul>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">
+            <a href="{% url 'books_fbv_user:book_list' %}" class="text-decoration-none">
+                Books FBV User
+            </a>
+        </h2>
 
-<a href="{% url 'books_fbv_user:book_new' %}">New</a>
+        <a href="{% url 'books_fbv_user:book_new' %}" class="btn btn-success">
+            + Novo Livro
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            {% if object_list %}
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Páginas</th>
+                            <th style="width: 180px;">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for book in object_list %}
+                        <tr>
+                            <td>{{ book.name }}</td>
+                            <td>{{ book.pages }}</td>
+                            <td>
+                                <a href="{% url 'books_fbv_user:book_edit' book.id %}" class="btn btn-primary btn-sm">
+                                    Editar
+                                </a>
+
+                                <a href="{% url 'books_fbv_user:book_delete' book.id %}" class="btn btn-danger btn-sm">
+                                    Excluir
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+            {% else %}
+                <p class="text-muted">Nenhum livro cadastrado.</p>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
 
 {% endblock %}
