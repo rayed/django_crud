@@ -2,8 +2,29 @@
 
 {% block content %}
 
-<a href="{% url 'books_cbv:book_list' %}">Class Based Views</a><br>
-<a href="{% url 'books_fbv:book_list' %}">Function Based Views</a><br>    
-<a href="{% url 'books_fbv_user:book_list' %}">Function Based Views with User Access</a><br>    
+<div class="container">
+
+    <h2 class="mb-4 fw-bold text-primary">Exemplos de Views</h2>
+
+    <div class="list-group shadow-sm">
+
+        <a href="{% url 'books_cbv:book_list' %}" 
+           class="list-group-item list-group-item-action py-3">
+            Class Based Views
+        </a>
+
+        <a href="{% url 'books_fbv:book_list' %}" 
+           class="list-group-item list-group-item-action py-3">
+            Function Based Views
+        </a>
+
+        <a href="{% url 'books_fbv_user:book_list' %}" 
+           class="list-group-item list-group-item-action py-3">
+            Function Based Views with User Access
+        </a>
+
+    </div>
+
+</div>
 
 {% endblock %}

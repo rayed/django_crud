@@ -1,24 +1,69 @@
 {% load static %}
 
-<html>
+<!DOCTYPE html>
+<html lang="pt-br">
 <head>
-    <title></title>
-    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    <meta charset="UTF-8">
+    <title>Django CRUD Example</title>
+
+    <!-- Bootstrap CSS -->
+    <link 
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
+        rel="stylesheet"
+    >
+
+    <!-- Seu CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-<body>
-    <div id="header">
-        {% if user.is_authenticated %}
-        <div id="user">
-            Hello {{ user }}, <a href="{% url 'logout' %}">Logout</a>
+
+<body class="bg-light">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container">
+            <a class="navbar-brand fs-4" href="/">Django CRUD Example</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+                {% if user.is_authenticated %}
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item d-flex align-items-center me-3 text-white">
+                        Olá, <strong class="ms-1">{{ user }}</strong>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light btn-sm" href="{% url 'logout' %}">
+                            Logout
+                        </a>
+                    </li>
+                </ul>
+                {% endif %}
+
+            </div>
         </div>
-        {% endif %}
-        <h1><a href="/">Django CRUD Example</a></h1>
-    </div><!-- header -->
-    <div id="content">
-        {% block content %}
-        {% endblock %}
-    </div><!-- content -->
-    <div id="footer">
-    </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="container">
+        <div class="card shadow-sm p-4 mb-5 bg-white rounded">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-muted py-3">
+        <small>© {{ now|date:"Y" }} - Seu Projeto Django</small>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script 
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+    </script>
+
 </body>
 </html>
